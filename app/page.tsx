@@ -191,7 +191,7 @@ export default function Home() {
 
         <button
           onClick={() => setShowConnectionInfo(!showConnectionInfo)}
-          className="text-white hover:text-gray-300 transition-colors truncate max-w-[120px] sm:max-w-none"
+          className="text-white hover:text-gray-300 transition-colors truncate max-w-30 sm:max-w-none"
         >
           {brokerState.tcpAddress}
         </button>
@@ -231,7 +231,7 @@ export default function Home() {
         </div>
 
         {/* Sidebar - Right side (desktop) / Full panel (mobile) */}
-        <div className={`${showMobileSidebar ? 'fixed inset-0 z-40' : 'hidden'} sm:block sm:relative sm:z-auto w-full sm:w-80 flex-shrink-0 sm:border-l sm:border-[#333333] bg-[#111111]`}>
+        <div className={`${showMobileSidebar ? 'fixed inset-0 z-40' : 'hidden'} sm:block sm:relative sm:z-auto w-full sm:w-80 shrink-0 sm:border-l sm:border-[#333333] bg-[#111111]`}>
           {showMobileSidebar && (
             <div className="sm:hidden absolute top-0 left-0 right-0 h-12 flex items-center justify-between px-4 border-b border-[#333333]">
               <span className="text-white text-sm">Menu</span>
