@@ -28,39 +28,39 @@ function MessageDetailModal({
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50" onClick={onClose}>
       <div
-        className="bg-[#0d1f33] border border-[#1a3347] rounded-lg p-5 max-w-md w-full mx-4"
+        className="bg-[#111111] border border-[#333333] rounded-lg p-5 max-w-md w-full mx-4"
         onClick={e => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-[#1e88e5] text-sm font-mono">Message Detail</h3>
-          <button onClick={onClose} className="text-[#8899a6] hover:text-[#e0e6ed] text-lg">
+          <h3 className="text-white text-sm font-mono">Message Detail</h3>
+          <button onClick={onClose} className="text-[#888888] hover:text-white text-lg">
             &times;
           </button>
         </div>
         <div className="space-y-3 text-xs font-mono">
           <div>
-            <span className="text-[#8899a6]">Topic:</span>
-            <div className="text-[#4caf50] mt-1">{message.topic}</div>
+            <span className="text-[#888888]">Topic:</span>
+            <div className="text-white mt-1">{message.topic}</div>
           </div>
           <div>
-            <span className="text-[#8899a6]">Payload:</span>
-            <div className="text-[#e0e6ed] mt-1 bg-[#0a1625] p-2 rounded break-all">
+            <span className="text-[#888888]">Payload:</span>
+            <div className="text-white mt-1 bg-[#1a1a1a] p-2 rounded break-all">
               {message.payload}
             </div>
           </div>
           <div className="flex gap-4">
             <div>
-              <span className="text-[#8899a6]">QoS:</span>
-              <span className="text-[#e0e6ed] ml-1">{message.qos}</span>
+              <span className="text-[#888888]">QoS:</span>
+              <span className="text-white ml-1">{message.qos}</span>
             </div>
             <div>
-              <span className="text-[#8899a6]">Retain:</span>
-              <span className="text-[#e0e6ed] ml-1">{message.retain ? 'Yes' : 'No'}</span>
+              <span className="text-[#888888]">Retain:</span>
+              <span className="text-white ml-1">{message.retain ? 'Yes' : 'No'}</span>
             </div>
           </div>
           <div>
-            <span className="text-[#8899a6]">Time:</span>
-            <span className="text-[#e0e6ed] ml-1">
+            <span className="text-[#888888]">Time:</span>
+            <span className="text-white ml-1">
               {new Date(message.timestamp).toLocaleString()}
             </span>
           </div>
@@ -68,13 +68,13 @@ function MessageDetailModal({
         <div className="flex gap-2 mt-4">
           <button
             onClick={() => onPublishToTopic(message.topic)}
-            className="flex-1 bg-[#1e88e5] hover:bg-[#1976d2] text-white text-xs font-mono py-2 rounded transition-colors"
+            className="flex-1 bg-white hover:bg-gray-200 text-black text-xs font-mono py-2 rounded transition-colors"
           >
             Publish to this topic
           </button>
           <button
             onClick={onClose}
-            className="px-4 bg-[#1a3347] hover:bg-[#243f57] text-[#8899a6] text-xs font-mono py-2 rounded transition-colors"
+            className="px-4 bg-[#333333] hover:bg-[#444444] text-white text-xs font-mono py-2 rounded transition-colors"
           >
             Close
           </button>
@@ -94,21 +94,21 @@ function ConnectionInfoOverlay({
   const exampleCommand = `mosquitto_pub -h localhost -p 1883 -t "test/topic" -m "Hello MQTT"`;
 
   return (
-    <div className="absolute top-4 left-4 z-10 bg-[#0d1f33]/90 border border-[#1a3347] rounded-lg p-4 max-w-sm backdrop-blur-sm">
+    <div className="absolute top-4 left-4 z-10 bg-[#111111]/90 border border-[#333333] rounded-lg p-4 max-w-sm backdrop-blur-sm">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-[#1e88e5] text-xs font-mono">Connection Info</h3>
-        <button onClick={onClose} className="text-[#8899a6] hover:text-[#e0e6ed]">
+        <h3 className="text-white text-xs font-mono">Connection Info</h3>
+        <button onClick={onClose} className="text-[#888888] hover:text-white">
           &times;
         </button>
       </div>
       <div className="space-y-2 text-xs font-mono">
         <div>
-          <span className="text-[#8899a6]">Broker:</span>
-          <span className="text-[#e0e6ed] ml-2">{tcpAddress}</span>
+          <span className="text-[#888888]">Broker:</span>
+          <span className="text-white ml-2">{tcpAddress}</span>
         </div>
         <div>
-          <span className="text-[#8899a6]">CLI Example:</span>
-          <div className="mt-1 bg-[#0a1625] p-2 rounded text-[#4caf50] break-all">
+          <span className="text-[#888888]">CLI Example:</span>
+          <div className="mt-1 bg-[#1a1a1a] p-2 rounded text-white break-all">
             {exampleCommand}
           </div>
         </div>
@@ -132,6 +132,7 @@ export default function Home() {
   const [showConnectionInfo, setShowConnectionInfo] = useState(false);
   const [selectedMessage, setSelectedMessage] = useState<MessageLog | null>(null);
   const [publishTopic, setPublishTopic] = useState('');
+  const [showMobileSidebar, setShowMobileSidebar] = useState(false);
 
   useEffect(() => {
     const eventSource = new EventSource('/api/mqtt-broker');
@@ -176,48 +177,44 @@ export default function Home() {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-[#040b14] text-[#e0e6ed] font-mono">
-      <div className="flex items-center gap-4 px-4 py-2 bg-[#060d18] border-b border-[#1a3347] text-xs">
-        <div className="flex items-center gap-2">
-          <span
-            className={`w-2.5 h-2.5 rounded-full ${
-              brokerState.status === 'online' ? 'bg-[#4caf50] live-indicator' : 'bg-[#ef5350]'
-            }`}
-          ></span>
-          <span className="text-[#8899a6]">
-            {brokerState.status === 'online' ? 'LIVE' : 'OFFLINE'}
-          </span>
-        </div>
+    <div className="h-screen flex flex-col bg-[#0a0a0a] text-white font-mono">
+      {/* Header bar */}
+      <div className="flex items-center gap-2 sm:gap-4 px-2 sm:px-4 py-2 bg-[#111111] border-b border-[#333333] text-xs">
+        {brokerState.status === 'online' && (
+          <div className="flex items-center gap-1.5">
+            <span className="w-2 h-2 bg-white rounded-full live-indicator"></span>
+            <span className="text-white font-medium hidden sm:inline">LIVE</span>
+          </div>
+        )}
 
-        <div className="h-4 w-px bg-[#1a3347]"></div>
+        <div className="h-4 w-px bg-[#333333] hidden sm:block"></div>
 
         <button
           onClick={() => setShowConnectionInfo(!showConnectionInfo)}
-          className="text-[#1e88e5] hover:text-[#42a5f5] transition-colors"
+          className="text-white hover:text-gray-300 transition-colors truncate max-w-[120px] sm:max-w-none"
         >
           {brokerState.tcpAddress}
         </button>
 
-        <div className="h-4 w-px bg-[#1a3347]"></div>
+        <div className="h-4 w-px bg-[#333333] hidden sm:block"></div>
 
-        <div className="flex items-center gap-4">
-          <div>
-            <span className="text-[#8899a6]">Topics: </span>
-            <span className="text-[#4caf50]">{brokerState.topics.length}</span>
-          </div>
-          <div>
-            <span className="text-[#8899a6]">Messages: </span>
-            <span className="text-[#e0e6ed]">{brokerState.messages.length}</span>
-          </div>
-          <div>
-            <span className="text-[#8899a6]">Uptime: </span>
-            <span className="text-[#e0e6ed]">{formatUptime(brokerState.uptime)}</span>
-          </div>
+        <div className="hidden sm:block">
+          <span className="text-[#888888]">Uptime: </span>
+          <span className="text-white">{formatUptime(brokerState.uptime)}</span>
         </div>
+
+        {/* Mobile sidebar toggle */}
+        <button
+          onClick={() => setShowMobileSidebar(!showMobileSidebar)}
+          className="ml-auto sm:hidden text-white p-1"
+        >
+          {showMobileSidebar ? '✕' : '☰'}
+        </button>
       </div>
 
       <div className="flex-1 flex overflow-hidden">
-        <div className="flex-1 relative">
+        {/* Preview Panel */}
+        <div className="flex-1 min-w-0 p-3">
           <NodeGraph
             clients={brokerState.clients}
             topics={brokerState.topics}
@@ -233,14 +230,23 @@ export default function Home() {
           )}
         </div>
 
-        <div className="w-80 flex-shrink-0">
-          <Sidebar
-            topics={brokerState.topics}
-            messages={brokerState.messages}
-            onViewMessage={handleViewMessage}
-            publishTopic={publishTopic}
-            onPublishToTopic={handlePublishToTopic}
-          />
+        {/* Sidebar - Right side (desktop) / Full panel (mobile) */}
+        <div className={`${showMobileSidebar ? 'fixed inset-0 z-40' : 'hidden'} sm:block sm:relative sm:z-auto w-full sm:w-80 flex-shrink-0 sm:border-l sm:border-[#333333] bg-[#111111]`}>
+          {showMobileSidebar && (
+            <div className="sm:hidden absolute top-0 left-0 right-0 h-12 flex items-center justify-between px-4 border-b border-[#333333]">
+              <span className="text-white text-sm">Menu</span>
+              <button onClick={() => setShowMobileSidebar(false)} className="text-white">✕</button>
+            </div>
+          )}
+          <div className={showMobileSidebar ? 'pt-12 sm:pt-0' : ''}>
+            <Sidebar
+              topics={brokerState.topics}
+              messages={brokerState.messages}
+              onViewMessage={handleViewMessage}
+              publishTopic={publishTopic}
+              onPublishToTopic={handlePublishToTopic}
+            />
+          </div>
         </div>
       </div>
 

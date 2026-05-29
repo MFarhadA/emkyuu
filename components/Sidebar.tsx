@@ -23,22 +23,22 @@ export default function Sidebar({ topics, messages, onViewMessage, publishTopic,
   ];
 
   return (
-    <div className="flex flex-col h-full bg-[#060d18] border-l border-[#1a3347]">
+    <div className="flex flex-col h-full bg-[#111111] border-l border-[#333333]">
       {/* Tab bar */}
-      <div className="flex border-b border-[#1a3347]">
+      <div className="flex border-b border-[#333333]">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`flex-1 px-3 py-2 text-xs font-mono transition-colors ${
               activeTab === tab.id
-                ? 'bg-[#0d1f33] text-[#1e88e5] border-b-2 border-[#1e88e5]'
-                : 'text-[#8899a6] hover:text-[#e0e6ed]'
+                ? 'bg-[#1a1a1a] text-white border-b-2 border-white'
+                : 'text-[#888888] hover:text-white'
             }`}
           >
             {tab.label}
             {tab.id === 'messages' && messages.length > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 text-[10px] bg-[#1a3347] rounded-full">
+              <span className="ml-1 px-1.5 py-0.5 text-[10px] bg-[#333333] rounded-full">
                 {messages.length}
               </span>
             )}
@@ -77,41 +77,41 @@ function MessagesPanel({ messages, onViewMessage }: { messages: MessageLog[]; on
         <div className="mb-2">
           <button
             onClick={handleClearAll}
-            className="w-full text-xs font-mono py-1.5 px-3 bg-[#c62828]/20 text-[#ef5350] border border-[#c62828]/50 rounded hover:bg-[#c62828]/30 transition-colors"
+            className="w-full text-xs font-mono py-1.5 px-3 bg-white/10 text-white border border-white/30 rounded hover:bg-white/20 transition-colors"
           >
             Clear All Messages
           </button>
         </div>
       )}
       {messages.length === 0 ? (
-        <div className="text-[#8899a6] text-sm p-4 text-center">No messages yet</div>
+        <div className="text-[#888888] text-sm p-4 text-center">No messages yet</div>
       ) : (
         <div className="space-y-1">
           {messages.map(msg => (
             <div
               key={msg.id}
               onClick={() => onViewMessage(msg)}
-              className="p-2 bg-[#0a1625] border border-[#1a3347] rounded cursor-pointer hover:border-[#1e88e5] transition-colors"
+              className="p-2 bg-[#1a1a1a] border border-[#333333] rounded cursor-pointer hover:border-white transition-colors"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[#4caf50] text-xs font-mono truncate flex-1">
+                <span className="text-white text-xs font-mono truncate flex-1">
                   {msg.topic}
                 </span>
-                <span className="text-[#8899a6] text-[10px] ml-2">
+                <span className="text-[#888888] text-[10px] ml-2">
                   {new Date(msg.timestamp).toLocaleTimeString()}
                 </span>
               </div>
-              <div className="text-[#e0e6ed] text-xs font-mono mt-1 truncate">
+              <div className="text-white text-xs font-mono mt-1 truncate">
                 {msg.payload.length > 50 ? msg.payload.slice(0, 50) + '...' : msg.payload}
               </div>
               <div className="flex gap-2 mt-1">
                 {msg.qos > 0 && (
-                  <span className="text-[10px] px-1.5 py-0.5 bg-[#1a3347] text-[#1e88e5] rounded">
+                  <span className="text-[10px] px-1.5 py-0.5 bg-[#333333] text-white rounded">
                     QoS {msg.qos}
                   </span>
                 )}
                 {msg.retain && (
-                  <span className="text-[10px] px-1.5 py-0.5 bg-[#1a3347] text-[#4caf50] rounded">
+                  <span className="text-[10px] px-1.5 py-0.5 bg-[#333333] text-white rounded">
                     RETAIN
                   </span>
                 )}
@@ -170,22 +170,22 @@ function PublishPanel({ initialTopic, onTopicChange }: { initialTopic: string; o
   return (
     <div className="p-3 space-y-3">
       <div>
-        <label className="block text-[#8899a6] text-xs mb-1">Topic</label>
+        <label className="block text-[#888888] text-xs mb-1">Topic</label>
         <input
           type="text"
           value={topic}
           onChange={e => setTopic(e.target.value)}
-          className="w-full bg-[#0a1625] border border-[#1a3347] rounded px-2 py-1.5 text-xs font-mono text-[#e0e6ed] focus:border-[#1e88e5] outline-none"
+          className="w-full bg-[#1a1a1a] border border-[#333333] rounded px-2 py-1.5 text-xs font-mono text-white focus:border-white outline-none"
           placeholder="topic/name"
         />
       </div>
 
       <div>
-        <label className="block text-[#8899a6] text-xs mb-1">Payload</label>
+        <label className="block text-[#888888] text-xs mb-1">Payload</label>
         <textarea
           value={payload}
           onChange={e => setPayload(e.target.value)}
-          className="w-full bg-[#0a1625] border border-[#1a3347] rounded px-2 py-1.5 text-xs font-mono text-[#e0e6ed] focus:border-[#1e88e5] outline-none resize-none"
+          className="w-full bg-[#1a1a1a] border border-[#333333] rounded px-2 py-1.5 text-xs font-mono text-white focus:border-white outline-none resize-none"
           rows={3}
           placeholder="Message payload"
         />
@@ -193,11 +193,11 @@ function PublishPanel({ initialTopic, onTopicChange }: { initialTopic: string; o
 
       <div className="flex gap-3">
         <div className="flex-1">
-          <label className="block text-[#8899a6] text-xs mb-1">QoS</label>
+          <label className="block text-[#888888] text-xs mb-1">QoS</label>
           <select
             value={qos}
             onChange={e => setQos(Number(e.target.value))}
-            className="w-full bg-[#0a1625] border border-[#1a3347] rounded px-2 py-1.5 text-xs font-mono text-[#e0e6ed] focus:border-[#1e88e5] outline-none"
+            className="w-full bg-[#1a1a1a] border border-[#333333] rounded px-2 py-1.5 text-xs font-mono text-white focus:border-white outline-none"
           >
             <option value={0}>0 - At most once</option>
             <option value={1}>1 - At least once</option>
@@ -210,30 +210,30 @@ function PublishPanel({ initialTopic, onTopicChange }: { initialTopic: string; o
               type="checkbox"
               checked={retain}
               onChange={e => setRetain(e.target.checked)}
-              className="w-4 h-4 accent-[#1e88e5]"
+              className="w-4 h-4 accent-white"
             />
-            <span className="text-[#8899a6] text-xs">Retain</span>
+            <span className="text-[#888888] text-xs">Retain</span>
           </label>
         </div>
       </div>
 
       <button
         onClick={handlePublish}
-        className="w-full bg-[#1e88e5] hover:bg-[#1976d2] text-white text-xs font-mono py-2 rounded transition-colors"
+        className="w-full bg-white hover:bg-gray-200 text-black text-xs font-mono py-2 rounded transition-colors"
       >
         Publish
       </button>
 
       {status && (
         <div className={`text-xs p-2 rounded ${
-          status.type === 'success' ? 'bg-[#2e7d32]/20 text-[#4caf50]' : 'bg-[#c62828]/20 text-[#ef5350]'
+          status.type === 'success' ? 'bg-white/10 text-white' : 'bg-white/10 text-white'
         }`}>
           {status.message}
         </div>
       )}
 
       <div>
-        <label className="block text-[#8899a6] text-xs mb-2">Quick Payloads</label>
+        <label className="block text-[#888888] text-xs mb-2">Quick Payloads</label>
         <div className="space-y-1">
           {presets.map((preset, i) => (
             <button
@@ -242,10 +242,10 @@ function PublishPanel({ initialTopic, onTopicChange }: { initialTopic: string; o
                 setTopic(preset.topic);
                 setPayload(preset.payload);
               }}
-              className="w-full text-left p-2 bg-[#0a1625] border border-[#1a3347] rounded text-xs hover:border-[#1e88e5] transition-colors"
+              className="w-full text-left p-2 bg-[#1a1a1a] border border-[#333333] rounded text-xs hover:border-white transition-colors"
             >
-              <div className="text-[#4caf50] truncate">{preset.topic}</div>
-              <div className="text-[#8899a6] truncate">{preset.payload}</div>
+              <div className="text-white truncate">{preset.topic}</div>
+              <div className="text-[#888888] truncate">{preset.payload}</div>
             </button>
           ))}
         </div>
@@ -258,24 +258,23 @@ function TopicsPanel({ topics, onPublishToTopic }: { topics: TopicInfo[]; onPubl
   return (
     <div className="p-2 space-y-2">
       {topics.length === 0 ? (
-        <div className="text-[#8899a6] text-sm p-4 text-center">No topics yet</div>
+        <div className="text-[#888888] text-sm p-4 text-center">No topics yet</div>
       ) : (
         topics.map(topic => (
           <div
             key={topic.name}
             onClick={() => onPublishToTopic(topic.name)}
-            className="p-3 bg-[#0a1625] border border-[#1a3347] rounded cursor-pointer hover:border-[#4caf50] transition-colors"
+            className="p-3 bg-[#1a1a1a] border border-[#333333] rounded cursor-pointer hover:border-white transition-colors"
           >
-            <div className="text-[#4caf50] text-xs font-mono mb-1 truncate">
+            <div className="text-white text-xs font-mono mb-1 truncate">
               {topic.name}
             </div>
-            <div className="flex items-center justify-between text-[10px] text-[#8899a6]">
+            <div className="flex items-center justify-between text-[10px] text-[#888888]">
               <span>{topic.messageCount} msgs</span>
-              <span>{topic.subscribers} subs</span>
-              {topic.retain && <span className="px-1.5 py-0.5 bg-[#1a3347] text-[#4caf50] rounded">R</span>}
+              {topic.retain && <span className="px-1.5 py-0.5 bg-[#333333] text-white rounded">R</span>}
             </div>
             {topic.lastPayload && (
-              <div className="text-[10px] text-[#e0e6ed] mt-1 truncate font-mono">
+              <div className="text-[10px] text-white mt-1 truncate font-mono">
                 {topic.lastPayload.length > 40 ? topic.lastPayload.slice(0, 40) + '...' : topic.lastPayload}
               </div>
             )}
