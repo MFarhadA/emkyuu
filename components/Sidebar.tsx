@@ -1,10 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { ConnectedClient, TopicInfo, MessageLog } from '@/lib/mqtt-broker';
+import { TopicInfo, MessageLog } from '@/lib/mqtt-broker';
 
 interface SidebarProps {
-  clients: ConnectedClient[];
   topics: TopicInfo[];
   messages: MessageLog[];
   onViewMessage: (message: MessageLog) => void;
@@ -12,15 +11,14 @@ interface SidebarProps {
   onPublishToTopic: (topic: string) => void;
 }
 
-type Tab = 'messages' | 'publish' | 'clients' | 'topics';
+type Tab = 'messages' | 'publish' | 'topics';
 
-export default function Sidebar({ clients, topics, messages, onViewMessage, publishTopic, onPublishToTopic }: SidebarProps) {
+export default function Sidebar({ topics, messages, onViewMessage, publishTopic, onPublishToTopic }: SidebarProps) {
   const [activeTab, setActiveTab] = useState<Tab>('messages');
 
   const tabs: { id: Tab; label: string }[] = [
     { id: 'messages', label: 'Messages' },
     { id: 'publish', label: 'Publish' },
-    { id: 'clients', label: 'Clients' },
     { id: 'topics', label: 'Topics' },
   ];
 
@@ -54,7 +52,6 @@ export default function Sidebar({ clients, topics, messages, onViewMessage, publ
           <MessagesPanel messages={messages} onViewMessage={onViewMessage} />
         )}
         {activeTab === 'publish' && <PublishPanel initialTopic={publishTopic} onTopicChange={onPublishToTopic} />}
-        {activeTab === 'clients' && <ClientsPanel clients={clients} />}
         {activeTab === 'topics' && (
           <TopicsPanel topics={topics} onPublishToTopic={onPublishToTopic} />
         )}
@@ -64,13 +61,33 @@ export default function Sidebar({ clients, topics, messages, onViewMessage, publ
 }
 
 function MessagesPanel({ messages, onViewMessage }: { messages: MessageLog[]; onViewMessage: (message: MessageLog) => void }) {
+  const handleClearAll = async () => {
+    if (confirm('Clear all messages?')) {
+      try {
+        await fetch('/api/mqtt-clear', { method: 'POST' });
+      } catch (err) {
+        console.error('Failed to clear messages:', err);
+      }
+    }
+  };
+
   return (
     <div className="p-2">
+      {messages.length > 0 && (
+        <div className="mb-2">
+          <button
+            onClick={handleClearAll}
+            className="w-full text-xs font-mono py-1.5 px-3 bg-[#c62828]/20 text-[#ef5350] border border-[#c62828]/50 rounded hover:bg-[#c62828]/30 transition-colors"
+          >
+            Clear All Messages
+          </button>
+        </div>
+      )}
       {messages.length === 0 ? (
         <div className="text-[#8899a6] text-sm p-4 text-center">No messages yet</div>
       ) : (
         <div className="space-y-1">
-          {[...messages].reverse().map(msg => (
+          {messages.map(msg => (
             <div
               key={msg.id}
               onClick={() => onViewMessage(msg)}
@@ -237,42 +254,6 @@ function PublishPanel({ initialTopic, onTopicChange }: { initialTopic: string; o
   );
 }
 
-function ClientsPanel({ clients }: { clients: ConnectedClient[] }) {
-  return (
-    <div className="p-2 space-y-2">
-      {clients.length === 0 ? (
-        <div className="text-[#8899a6] text-sm p-4 text-center">No clients connected</div>
-      ) : (
-        clients.map(client => (
-          <div key={client.id} className="p-3 bg-[#0a1625] border border-[#1a3347] rounded">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-[#1e88e5] text-xs font-mono truncate flex-1">
-                {client.id}
-              </span>
-              <span className="w-2 h-2 bg-[#4caf50] rounded-full ml-2"></span>
-            </div>
-            <div className="space-y-1 text-[10px] text-[#8899a6]">
-              <div>IP: {client.ip}</div>
-              <div>Messages: {client.messageCount}</div>
-              <div>Uptime: {formatUptime(client.connectedAt)}</div>
-              {client.subscriptions.length > 0 && (
-                <div>
-                  <div className="text-[#8899a6] mb-1">Subscriptions:</div>
-                  {client.subscriptions.map((sub, i) => (
-                    <span key={i} className="inline-block px-1.5 py-0.5 bg-[#1a3347] text-[#4caf50] rounded mr-1 mb-1">
-                      {sub}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
-        ))
-      )}
-    </div>
-  );
-}
-
 function TopicsPanel({ topics, onPublishToTopic }: { topics: TopicInfo[]; onPublishToTopic: (topic: string) => void }) {
   return (
     <div className="p-2 space-y-2">
@@ -303,15 +284,4 @@ function TopicsPanel({ topics, onPublishToTopic }: { topics: TopicInfo[]; onPubl
       )}
     </div>
   );
-}
-
-function formatUptime(connectedAt: number): string {
-  const diff = Date.now() - connectedAt;
-  const seconds = Math.floor(diff / 1000);
-  const minutes = Math.floor(seconds / 60);
-  const hours = Math.floor(minutes / 60);
-  
-  if (hours > 0) return `${hours}h ${minutes % 60}m`;
-  if (minutes > 0) return `${minutes}m ${seconds % 60}s`;
-  return `${seconds}s`;
 }

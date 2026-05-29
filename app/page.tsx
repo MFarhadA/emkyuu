@@ -57,10 +57,6 @@ function MessageDetailModal({
               <span className="text-[#8899a6]">Retain:</span>
               <span className="text-[#e0e6ed] ml-1">{message.retain ? 'Yes' : 'No'}</span>
             </div>
-            <div>
-              <span className="text-[#8899a6]">Client:</span>
-              <span className="text-[#e0e6ed] ml-1">{message.clientId}</span>
-            </div>
           </div>
           <div>
             <span className="text-[#8899a6]">Time:</span>
@@ -206,20 +202,12 @@ export default function Home() {
 
         <div className="flex items-center gap-4">
           <div>
-            <span className="text-[#8899a6]">Clients: </span>
-            <span className="text-[#1e88e5]">{brokerState.clients.length}</span>
-          </div>
-          <div>
             <span className="text-[#8899a6]">Topics: </span>
             <span className="text-[#4caf50]">{brokerState.topics.length}</span>
           </div>
           <div>
             <span className="text-[#8899a6]">Messages: </span>
             <span className="text-[#e0e6ed]">{brokerState.messages.length}</span>
-          </div>
-          <div>
-            <span className="text-[#8899a6]">Connections: </span>
-            <span className="text-[#e0e6ed]">{brokerState.totalConnections}</span>
           </div>
           <div>
             <span className="text-[#8899a6]">Uptime: </span>
@@ -247,7 +235,6 @@ export default function Home() {
 
         <div className="w-80 flex-shrink-0">
           <Sidebar
-            clients={brokerState.clients}
             topics={brokerState.topics}
             messages={brokerState.messages}
             onViewMessage={handleViewMessage}

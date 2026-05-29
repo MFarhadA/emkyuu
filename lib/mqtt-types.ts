@@ -20,7 +20,6 @@ export interface MessageLog {
   payload: string;
   qos: number;
   retain: boolean;
-  clientId: string;
   timestamp: number;
 }
 

@@ -36,7 +36,7 @@ export default function NodeGraph({ clients, topics, messages, brokerStatus }: N
     nodes.push({
       id: 'broker',
       type: 'broker',
-      label: 'MQTT Broker',
+      label: 'Mosquitto',
     });
 
     clients.forEach(client => {
